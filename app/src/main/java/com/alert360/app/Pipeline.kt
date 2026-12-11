@@ -113,6 +113,8 @@ class Pipeline(private val context: Context, private val settings: Settings) : F
                 PerspectiveView("front-zoom", 0.0, -2.0, 50.0, 640, 640)
         }
         AppState.status("Preparing ${v.size} views for ${info.description}…")
+        // Load models now, not on the first vehicle.
+        textReader.warmUp()
         val t0 = SystemClock.elapsedRealtime()
         val r = ViewRenderer(info.projection, v)
         synchronized(this) {
@@ -257,7 +259,14 @@ class Pipeline(private val context: Context, private val settings: Settings) : F
         for (track in engine.selectForAnalysis(touched, nowMs, settings.ocrBudget)) {
             val vi = viewOf[track.last.viewName] ?: continue
             val crop = crop(bitmaps[vi], track.last.box, minHeight = 200) ?: continue
-            textReader.read(crop)?.let { text -> matcher.match(text)?.let { track.evidence.addText(it) } }
+            val ocrStart = SystemClock.elapsedRealtime()
+            val text = textReader.read(crop)
+            val hit = text?.let { matcher.match(it) }
+            hit?.let { track.evidence.addText(it) }
+            if (Log.isLoggable(TAG, Log.DEBUG) || BuildConfig.DEBUG) {
+                Log.d(TAG, "OCR #${track.id} ${crop.width}x${crop.height} ${SystemClock.elapsedRealtime() - ocrStart} ms: " +
+                    (text?.replace('\n', ' ') ?: "<none ${textReader.lastError ?: ""}>") + (hit?.let { " -> ${it.hits.map { h -> h.keyword }}" } ?: ""))
+            }
             if (policeModel.hasClassifier) policeModel.classifyCrop(crop)?.let { track.evidence.addClassifier(it) }
             crop.recycle()
         }
