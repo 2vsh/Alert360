@@ -90,8 +90,8 @@ To check what a real camera file contains, run `./gradlew :core:run --args="/pat
 
 ## What's verified
 
-- **Core logic:** about 35 unit tests covering projection maths, tracking through a pass-by sweep, policy rules (two reads needed, no alert on brake lights or a steady blue car, flashing blue alerts, a borderline unmarked classifier stays silent), direction wording including "right shoulder" for a parked car, and the `.insv` trailer in both index layouts, protobuf metadata, raw and float IMU, and GPS.
-- **App:** CI builds the APK and runs an **end-to-end test on an Android 14 emulator**. A synthetic 360 drive, in both equirect and dual-fisheye layouts, has a "POLICE" pickup passing on the right and a plain pickup on the left. The test asserts exactly one *Marked police vehicle* alert on the right, with a snapshot and an MP4 clip.
+- **Core logic:** 32 unit tests covering projection maths, tracking through a pass-by sweep, policy rules (two reads needed, no alert on brake lights or a steady blue car, flashing blue alerts, a borderline unmarked classifier stays silent), direction wording including "right shoulder" for a parked car, and the `.insv` trailer in both index layouts, protobuf metadata, raw and float IMU, and GPS.
+- **App:** CI builds the APK and runs an **end-to-end test on an Android 14 emulator**. A synthetic 360 drive, in both equirect and dual-fisheye layouts, has a "POLICE" pickup passing on the right and a plain pickup on the left. The test asserts exactly one *Marked police vehicle* alert on the right, with a snapshot and an MP4 clip, and that the plain pickup stays silent. A separate test checks that on-device OCR reads "POLICE". All three pass. (OCR takes about 3 s per crop on the emulator, against tens of ms expected on a Pixel.)
 - **Not verified:** the Insta360 SDK flavor (it couldn't be compiled without the SDK), real-camera geometry, speed and accuracy on the Pixel 7 Pro, and detection range on real roads.
 
 ## Assumptions
