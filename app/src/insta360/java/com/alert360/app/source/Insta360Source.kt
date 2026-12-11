@@ -46,6 +46,20 @@ class Insta360UsbSource(private val settings: Settings) : FrameSource, ICameraCh
     private var decoder: H264StreamDecoder? = null
     private var recording = false
     private val recordToSd: Boolean get() = settings.saveClips
+    @Volatile private var stopped = false
+
+    /** Hubs can reset the USB link when car power blips; keep trying to reconnect. */
+    private val reconnect = object : Runnable {
+        override fun run() {
+            if (stopped) return
+            val mgr = InstaCameraManager.getInstance()
+            if (mgr.cameraConnectedType == InstaCameraManager.CONNECT_TYPE_NONE) {
+                sink?.onStatus("Insta360 link lost, reconnecting…")
+                runCatching { mgr.openCamera(InstaCameraManager.CONNECT_TYPE_USB) }
+                main.postDelayed(this, 3000)
+            }
+        }
+    }
 
     override fun start(sink: FrameSink) {
         this.sink = sink
@@ -62,6 +76,8 @@ class Insta360UsbSource(private val settings: Settings) : FrameSource, ICameraCh
     }
 
     override fun stop() {
+        stopped = true
+        main.removeCallbacks(reconnect)
         main.post {
             val mgr = InstaCameraManager.getInstance()
             if (recording) runCatching { mgr.stopNormalRecord() }
@@ -79,8 +95,13 @@ class Insta360UsbSource(private val settings: Settings) : FrameSource, ICameraCh
         val s = sink ?: return
         if (!enabled) {
             s.onError("Insta360 disconnected")
+            decoder?.stop(); decoder = null
+            recording = false
+            if (!stopped) main.postDelayed(reconnect, 3000)
             return
         }
+        main.removeCallbacks(reconnect)
+        decoder?.stop()
         val mgr = InstaCameraManager.getInstance()
         val type = mgr.cameraType ?: "Insta360"
         // X5 preview is fixed at 2656x1328, X4 at 2880x1440 (SDK docs).
@@ -106,6 +127,7 @@ class Insta360UsbSource(private val settings: Settings) : FrameSource, ICameraCh
 
     override fun onCameraConnectError(errorCode: Int) {
         sink?.onError("Insta360 connection failed ($errorCode). Close the Insta360 app and replug the cable.")
+        if (!stopped) main.postDelayed(reconnect, 3000)
     }
 
     override fun onCameraSDCardStateChanged(enabled: Boolean) {}
