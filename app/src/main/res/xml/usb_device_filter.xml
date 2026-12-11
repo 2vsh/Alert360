@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Arashi Vision (Insta360) USB vendor id 0x2e1a = 11802. -->
+    <usb-device vendor-id="11802" />
+</resources>

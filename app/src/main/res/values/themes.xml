@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Alert360" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FF4FC3F7</item>
+        <item name="android:statusBarColor">#FF000000</item>
+    </style>
+</resources>

@@ -283,6 +283,42 @@ class DualFisheye(
 }
 
 /**
+ * An ordinary (non-360) camera, e.g. the phone's own back camera on the
+ * windshield. Only rays inside its field of view are covered.
+ *
+ * [rotationDeg] is how far the buffer must be rotated clockwise to be upright
+ * (CameraX `rotationDegrees`), so sensor-oriented buffers can be used as-is.
+ */
+class Pinhole(
+    val width: Int,
+    val height: Int,
+    /** Horizontal field of view of the UPRIGHT image. */
+    val hfovDeg: Double,
+    val rotationDeg: Int = 0,
+    override val mount: Rot3 = Rot3.IDENTITY,
+) : SourceProjection {
+    private val uprightW = if (rotationDeg % 180 == 0) width else height
+    private val uprightH = if (rotationDeg % 180 == 0) height else width
+    private val f = (uprightW / 2.0) / tan(rad(hfovDeg / 2))
+
+    override fun project(rigRay: Vec3): SourcePixel {
+        val v = mount * rigRay
+        if (v.z <= 1e-6) return SourcePixel(-1, 0.0, 0.0)
+        val u = uprightW / 2.0 + f * v.x / v.z
+        val w = uprightH / 2.0 + f * v.y / v.z
+        if (u < 0 || w < 0 || u >= uprightW || w >= uprightH) return SourcePixel(-1, 0.0, 0.0)
+        // Map upright coordinates back into the buffer.
+        val (bx, by) = when (((rotationDeg % 360) + 360) % 360) {
+            90 -> w to (uprightW - 1 - u)
+            180 -> (uprightW - 1 - u) to (uprightH - 1 - w)
+            270 -> (uprightH - 1 - w) to u
+            else -> u to w
+        }
+        return SourcePixel(0, bx.coerceIn(0.0, width - 1.0), by.coerceIn(0.0, height - 1.0))
+    }
+}
+
+/**
  * A precomputed lookup table from view pixels to source pixels. Building one is
  * expensive (trig per pixel); sampling a frame through it is a gather, cheap
  * enough to do on the CPU for several views per frame on a phone.

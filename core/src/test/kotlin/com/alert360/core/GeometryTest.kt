@@ -99,6 +99,20 @@ class GeometryTest {
     }
 
     @Test
+    fun pinholeRotation() {
+        // Upright 1920x1080 image delivered as a 1080x1920 sensor buffer rotated 90°.
+        val upright = com.alert360.core.geometry.Pinhole(1920, 1080, 70.0, 0)
+        val rotated = com.alert360.core.geometry.Pinhole(1080, 1920, 70.0, 90)
+        val ray = directionOf(20.0, 5.0)
+        val a = upright.project(ray); val b = rotated.project(ray)
+        // Rotating buffer point b by 90° clockwise gives upright point (1080-1-b.y... ) -> check via inverse mapping.
+        assertEquals(a.x, 1920 - 1 - b.y, 1.0)
+        assertEquals(a.y, b.x, 1.0)
+        assertEquals(-1, upright.project(directionOf(180.0, 0.0)).plane)
+        assertEquals(-1, upright.project(directionOf(60.0, 0.0)).plane)
+    }
+
+    @Test
     fun rangeFromWidth() {
         // A 1.9 m wide car spanning ~5.4° is ~20 m away.
         assertTrue(abs(estimateRangeMeters(5.44) - 20.0) < 0.5)
