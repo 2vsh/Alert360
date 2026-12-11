@@ -89,8 +89,10 @@ dependencies {
     implementation("androidx.camera:camera-camera2:$camerax")
     implementation("androidx.camera:camera-lifecycle:$camerax")
 
-    // On-device vision: vehicle detector + optional police classifier/detector.
-    implementation("com.google.mediapipe:tasks-vision:0.10.21")
+    // On-device vision: vehicle detector + optional police classifier/detector (LiteRT / TFLite).
+    implementation("org.tensorflow:tensorflow-lite:2.16.1")
+    implementation("org.tensorflow:tensorflow-lite-gpu:2.16.1")
+    implementation("org.tensorflow:tensorflow-lite-gpu-api:2.16.1")
     // On-device OCR, bundled Latin model (no download at runtime).
     implementation("com.google.mlkit:text-recognition:16.0.1")
 

@@ -73,7 +73,7 @@ class Pipeline(private val context: Context, private val settings: Settings) : F
 
     private val detector by lazy { VehicleDetector(context, settings.useGpu, settings.detectorThreshold) }
     private val textReader by lazy { TextReader() }
-    private val policeModel by lazy { PoliceModel.load(context) }
+    private val policeModel by lazy { PoliceModel.load(context, settings.useGpu) }
     private val matcher = KeywordMatcher()
     private val engine = AlertEngine()
     private val announcer = Announcer(context)

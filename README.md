@@ -80,7 +80,7 @@ With the `insta360` flavor and *Save clips* on, the camera is also asked to reco
 | Path | What |
 |---|---|
 | `core/` | Pure Kotlin, no Android. 360 geometry (equirect, dual-fisheye and pinhole into perspective views), tracker, evidence and alert policy, direction wording, alert JSON, and the `.insv` trailer parser plus `insv-dump` CLI. Unit tested with `./gradlew :core:test`. |
-| `app/` | Android app: sources (Insta360 SDK, UVC, phone camera, file replay), MediaCodec decoding, view renderer, MediaPipe detector, ML Kit OCR, TTS and notifications, session log, clip encoder, UI. |
+| `app/` | Android app: sources (Insta360 SDK, UVC, phone camera, file replay), MediaCodec decoding, view renderer, LiteRT (TensorFlow Lite) detector, ML Kit OCR, TTS and notifications, session log, clip encoder, UI. |
 | `app/src/androidTest/` | End-to-end device test plus fixture videos. |
 | `tools/fixtures/` | Scripts that generate those fixtures (equirect and dual-fisheye). |
 | `docs/` | [Insta360 file format](docs/INSTA360_FILE_FORMAT.md), [SDK integration](docs/INSTA360_SDK.md), [detection design](docs/DETECTION.md), [alert log format](docs/ALERT_LOG_FORMAT.md) |

@@ -4,7 +4,7 @@
 
 No public, permissively licensed model detects "police vehicle" well on US roads, and Jace has no labelled 360 footage yet. So Alert360 does this:
 
-1. A **general vehicle detector** that works well today: EfficientDet-Lite0 (COCO; MediaPipe model zoo; Apache-2.0; about 4.6 MB int8). It runs on every perspective view and finds cars, trucks and buses.
+1. A **general vehicle detector** that works well today: EfficientDet-Lite0 (COCO, Apache-2.0, the TensorFlow Lite task-library build with on-model NMS, about 4.6 MB int8), run with LiteRT (TensorFlow Lite) on the GPU when available. It runs on every perspective view and finds cars, trucks and buses.
 2. **Police evidence** gathered on each vehicle found, from cues that need no training data:
    - **Text:** ML Kit on-device OCR on the vehicle crop (upscaled to at least 200 px tall), matched against police words with tolerance for OCR noise (`KeywordMatcher`). The word list covers AL and TN: POLICE, SHERIFF, STATE TROOPER, ALEA, TENNESSEE HIGHWAY PATROL, THP, DEPUTY, CONSTABLE and others. Weak words (PATROL, K9, 911) can only support other evidence.
    - **Roof lights:** the fraction of bright, saturated red and blue pixels in the roof band of the box (`LightbarAnalyzer`), tracked over time (`TrackEvidence.emergencyLightScore`). Blue must be present and must flicker. In AL and TN, blue emergency lights are restricted to police by law.
