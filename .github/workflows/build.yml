@@ -63,7 +63,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: |
-            ./gradlew --no-daemon :app:connectedOssDebugAndroidTest || { adb logcat -d > logcat.txt; exit 1; }
+            ./gradlew --no-daemon :app:connectedOssDebugAndroidTest || { adb logcat -d > logcat.txt; grep -E "E2E|Pipeline|VideoFileSource|VehicleDetector|AndroidRuntime|TestRunner|tflite|mediapipe|MediaCodec|Exception|at com\.alert360" logcat.txt | tail -250; exit 1; }
             adb logcat -d > logcat.txt
       - name: Upload device test results
         if: always()

@@ -58,7 +58,9 @@ class EndToEndTest {
         source.start(sink)
         assertTrue("replay did not finish", done.await(300, TimeUnit.SECONDS))
         source.stop()
-        val dir = File(AppState.state.value.sessionDir!!)
+        val st = AppState.state.value
+        println("E2E $fixture status=${st.status} source=${st.source} stats=${st.stats}")
+        val dir = File(st.sessionDir ?: throw AssertionError("no session started; status=${st.status}"))
         pipeline.shutdown()
         println("E2E $fixture source=${infoHolder[0]?.description} stats=${AppState.state.value.stats}")
         val alerts = File(dir, "alerts.jsonl").takeIf { it.exists() }?.readLines()?.filter { it.isNotBlank() }?.map { JSONObject(it) } ?: emptyList()
