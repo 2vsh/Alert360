@@ -63,7 +63,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: |
-            ./gradlew --no-daemon :app:connectedOssDebugAndroidTest || { adb logcat -d > logcat.txt; grep -E "E2E|Pipeline|VideoFileSource|VehicleDetector|AndroidRuntime|TestRunner|tflite|mediapipe|MediaCodec|Exception|at com\.alert360" logcat.txt | tail -250; exit 1; }
+            ./gradlew --no-daemon :app:connectedOssDebugAndroidTest || { adb logcat -d > logcat.txt; grep -E "E2E|AndroidRuntime|TestRunner" logcat.txt | grep -v "OCR #" | tail -80; for P in $(grep -o "E2E pid=[0-9]*" logcat.txt | cut -d= -f2 | sort -u); do echo "--- app process $P"; grep " $P " logcat.txt | grep -v "D Pipeline: OCR" | tail -200; done; exit 1; }
             adb logcat -d > logcat.txt
       - name: Upload device test results
         if: always()

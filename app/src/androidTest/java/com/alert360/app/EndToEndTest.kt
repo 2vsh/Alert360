@@ -36,6 +36,7 @@ class EndToEndTest {
     }
 
     private fun run(fixture: String, layout: LayoutType): List<JSONObject> {
+        println("E2E pid=${android.os.Process.myPid()}")
         val settings = Settings(ctx).apply {
             source = SourceType.VIDEO_FILE
             this.layout = layout
