@@ -10,7 +10,7 @@ roboflow:
   - id: gurunanak-rzxmu/police-car-detection
     url: https://universe.roboflow.com/gurunanak-rzxmu/police-car-detection
     license: CC BY 4.0
-    images: 69
+    images: 69 (104 in the export, with augmented copies)
     class_map: {police-car: police_marked}
     use: true
 
@@ -25,22 +25,29 @@ roboflow:
   - id: object-h7949/policecar
     url: https://universe.roboflow.com/object-h7949/policecar
     license: check
+    images: 111
+    note: One class "Police Car" (106 boxes). Best of the unchecked sets.
     use: false
 
   - id: gianluca-klckner/police-ambulance-car-detection
     url: https://universe.roboflow.com/gianluca-klckner/police-ambulance-car-detection
     license: check
-    note: Has ambulances, useful for emergency_other. Check country (likely EU liveries).
+    images: 60
+    note: Despite the name, no police class; 15 ambulance boxes. Low value.
     use: false
 
   - id: roshans-w1/police_cars
     url: https://universe.roboflow.com/roshans-w1/police_cars
     license: check
+    images: 260
+    note: Messy class list (export banner text as classes); 52 "police car" boxes. Needs cleanup.
     use: false
 
   - id: police-car/police-car-scjrq
     url: https://universe.roboflow.com/police-car/police-car-scjrq
     license: check
+    images: 675
+    note: Largest set, but no labelled classes in the project summary; inspect before use.
     use: false
 
 other:
