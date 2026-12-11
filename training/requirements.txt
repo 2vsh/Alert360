@@ -1,0 +1,6 @@
+# Data tools for the Alert360 detector (step 1: build the dataset).
+pyyaml>=6
+roboflow>=1.1        # fetch_public.py: public Roboflow Universe datasets (needs a free API key)
+pillow>=10
+# mine_footage.py reuses betterdashcams for 360 -> flat views and SigLIP ranking:
+#   pip install -e <path to betterdashcams>   then   bdc search-setup
