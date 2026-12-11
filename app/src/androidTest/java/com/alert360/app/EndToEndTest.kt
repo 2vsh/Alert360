@@ -47,6 +47,8 @@ class EndToEndTest {
             frontIsFirstLens = true
             mountYawDeg = 0f
             ocrBudget = 3
+            // Emulator OCR takes ~3 s per crop (vs tens of ms on a Pixel).
+            ocrTimeoutMs = 15_000
         }
         val file = asset(fixture)
         val pipeline = Pipeline(ctx, settings)

@@ -260,7 +260,7 @@ class Pipeline(private val context: Context, private val settings: Settings) : F
             val vi = viewOf[track.last.viewName] ?: continue
             val crop = crop(bitmaps[vi], track.last.box, minHeight = 200) ?: continue
             val ocrStart = SystemClock.elapsedRealtime()
-            val text = textReader.read(crop)
+            val text = textReader.read(crop, settings.ocrTimeoutMs)
             val hit = text?.let { matcher.match(it) }
             hit?.let { track.evidence.addText(it) }
             if (Log.isLoggable(TAG, Log.DEBUG) || BuildConfig.DEBUG) {

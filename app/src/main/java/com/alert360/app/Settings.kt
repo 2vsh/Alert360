@@ -73,6 +73,11 @@ class Settings(context: Context) {
         get() = p.getInt("ocrBudget", 3)
         set(v) = p.edit { putInt("ocrBudget", v) }
 
+    /** Give up on one OCR call after this long (Pixel: ~50 ms typical; emulators need seconds). */
+    var ocrTimeoutMs: Long
+        get() = p.getLong("ocrTimeoutMs", 2500)
+        set(v) = p.edit { putLong("ocrTimeoutMs", v) }
+
     var saveClips: Boolean
         get() = p.getBoolean("saveClips", true)
         set(v) = p.edit { putBoolean("saveClips", v) }
