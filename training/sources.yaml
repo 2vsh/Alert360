@@ -1,0 +1,77 @@
+# Public data the detector starts from. fetch_public.py downloads every
+# `roboflow` entry whose `use` is true; the others are collected by hand.
+#
+# license: what the dataset page says. Only CC BY / CC0 / public-domain data
+# goes into training; anything "check" stays use: false until confirmed.
+# Image counts are from the dataset pages (Dec 2026). They are small, which is
+# why own footage matters: the Cornell NYC study needed ~4.7k positive frames.
+
+roboflow:
+  - id: gurunanak-rzxmu/police-car-detection
+    url: https://universe.roboflow.com/gurunanak-rzxmu/police-car-detection
+    license: CC BY 4.0
+    images: 69
+    class_map: {police-car: police_marked}
+    use: true
+
+  - id: bradys-workspce/police-car-ids
+    url: https://universe.roboflow.com/bradys-workspce/police-car-ids
+    license: CC BY 4.0
+    images: 131
+    note: US photos (Minneapolis in filenames). Normal-Cars become civilian negatives.
+    class_map: {Police-Cars: police_marked, Normal-Cars: civilian}
+    use: true
+
+  - id: object-h7949/policecar
+    url: https://universe.roboflow.com/object-h7949/policecar
+    license: check
+    use: false
+
+  - id: gianluca-klckner/police-ambulance-car-detection
+    url: https://universe.roboflow.com/gianluca-klckner/police-ambulance-car-detection
+    license: check
+    note: Has ambulances, useful for emergency_other. Check country (likely EU liveries).
+    use: false
+
+  - id: roshans-w1/police_cars
+    url: https://universe.roboflow.com/roshans-w1/police_cars
+    license: check
+    use: false
+
+  - id: police-car/police-car-scjrq
+    url: https://universe.roboflow.com/police-car/police-car-scjrq
+    license: check
+    use: false
+
+other:
+  - name: Open Images V7 (Ambulance, Taxi, Car)
+    url: https://docs.ultralytics.com/datasets/detect/open-images-v7
+    license: CC BY 4.0 (annotations); images per-photo licenses
+    note: No "Police car" class. Use Ambulance as emergency_other and Taxi/Car frames as negatives.
+
+  - name: Cornell police-deployment dashcam data (Franchi & Ju, FAccT 2023)
+    url: https://irl.tech.cornell.edu/projects/policing
+    license: by request (repo wiki "Dataset-Access" at github.com/mattwfranchi/police-deployment-patterns)
+    note: >
+      ~4.7k labelled dashcam frames of NYPD vehicles, YOLOv7, AP 0.82. Closest public
+      match to our camera view. NYPD-only liveries. Worth requesting for research use.
+
+# Agencies on Jace's routes (Alabama + Tennessee). Collect 30+ images of each
+# current livery, front/rear/side, day and night; note low-profile variants.
+regional:
+  - {agency: Alabama Law Enforcement Agency (state troopers), state: AL, note: Tahoes and Camaros in the 2024-2026 best-cruiser contests}
+  - {agency: Tennessee Highway Patrol, state: TN, note: "Standard tan/gold/black; also all-black 'ghost stripe' cars with semi-transparent markings, hard to see head-on -> police_low_profile"}
+  - {agency: Madison County Sheriff's Office, state: AL}
+  - {agency: Huntsville Police Department, state: AL}
+  - {agency: Lauderdale County Sheriff's Office, state: AL}
+  - {agency: Florence Police Department, state: AL}
+  - {agency: Limestone County Sheriff's Office, state: AL}
+  - {agency: Athens Police Department, state: AL}
+  - {agency: Colbert County Sheriff's Office, state: AL}
+  - {agency: Muscle Shoals / Sheffield / Tuscumbia PDs, state: AL}
+  - {agency: Wayne County Sheriff's Office, state: TN}
+  - {agency: Waynesboro Police Department, state: TN}
+  - {agency: Lawrence County Sheriff's Office, state: TN}
+  - {agency: Lawrenceburg Police Department, state: TN}
+  - {agency: Giles County Sheriff's Office, state: TN}
+  - {agency: Lincoln County Sheriff's Office, state: TN}
