@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Alert360"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Idle"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/stats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:alpha="0.7" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/startStop"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_weight="2"
+                android:text="Start"
+                android:textSize="20sp" />
+
+            <Button
+                android:id="@+id/testAlert"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="Test voice" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/preview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:adjustViewBounds="true"
+            android:background="#111111"
+            android:contentDescription="Processed camera views"
+            android:minHeight="120dp"
+            android:scaleType="fitCenter" />
+
+        <TextView
+            android:id="@+id/alerts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="No alerts yet"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/openLog"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Review past alerts" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Camera"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/sourceSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <Button
+            android:id="@+id/pickFile"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pick video (.insv, .lrv, .mp4)" />
+
+        <TextView
+            android:id="@+id/fileLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Picture layout" />
+
+        <Spinner
+            android:id="@+id/layoutSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/frontFirst"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Front of car = first lens (left half / lens 00)" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Mount yaw correction (°)" />
+
+            <EditText
+                android:id="@+id/mountYaw"
+                android:layout_width="96dp"
+                android:layout_height="wrap_content"
+                android:inputType="numberSigned|numberDecimal" />
+        </LinearLayout>
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/realtime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Replay at real speed (off = analyse every frame)" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/speak"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Speak alerts" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/saveClips"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save clips (and record to camera SD)" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/gpu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Use GPU for detection" />
+
+        <TextView
+            android:id="@+id/buildInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:alpha="0.6"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
